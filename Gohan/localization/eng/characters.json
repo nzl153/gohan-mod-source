@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "Son Gohan",
+  "GOHANMOD-GOHAN.shortTitle": "Gohan",
+  "GOHANMOD-GOHAN.titleObject": "Son Gohan",
+  "GOHANMOD-GOHAN.description": "The son of Goku, who would rather be a scholar than a fighter.\nWhen pushed to the brink, his hidden [gold]Potential[/gold] erupts.",
+  "GOHANMOD-GOHAN.pronounObject": "him",
+  "GOHANMOD-GOHAN.possessiveAdjective": "his",
+  "GOHANMOD-GOHAN.pronounPossessive": "his",
+  "GOHANMOD-GOHAN.pronounSubject": "he",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "Son Gohan Cards",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "Son Gohan cards can appear in rewards and shops.",
+  "GOHANMOD-GOHAN.aromaPrinciple": "Son Gohan",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "I won't back down here!",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "I'm ready!",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "I'm sorry... everyone...",
+  "GOHANMOD-GOHAN.goldMonologue": "I hope we can finish this quickly."
+}

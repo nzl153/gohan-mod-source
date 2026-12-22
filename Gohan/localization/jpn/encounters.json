@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "栽培マン",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "{encounter}にしがみつかれ、木っ端微塵になった。",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "魔人ブウ",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "{encounter}に吸収された。",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "セルマックス",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "{encounter}の巨足に踏みつぶされた。",
+  "GOHANMOD-DABURA_ELITE.title": "ダーブラ",
+  "GOHANMOD-DABURA_ELITE.loss": "{encounter}に石像にされた。",
+  "GOHANMOD-CELL_JR_ELITE.title": "セルジュニア",
+  "GOHANMOD-CELL_JR_ELITE.loss": "{encounter}の猛攻に倒れた。"
+}

@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "Spar: Think",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "Spar with Piccolo and study his moves. Heal 15% of your Max HP ({Heal} HP) and gain +2 Knowledge.",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "Spar: Endure",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "Spar with Piccolo and take every blow. Heal 15% of your Max HP ({Heal} HP) and gain +2 Training."
+}

@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "Сон Гохан",
+  "GOHANMOD-GOHAN.shortTitle": "Гохан",
+  "GOHANMOD-GOHAN.titleObject": "Сон Гохан",
+  "GOHANMOD-GOHAN.description": "Сын Сон Гоку, мечтающий стать учёным, а не воином.\nНо когда его загоняют в угол, дремлющий [gold]Потенциал[/gold] вырывается наружу.",
+  "GOHANMOD-GOHAN.pronounObject": "его",
+  "GOHANMOD-GOHAN.possessiveAdjective": "его",
+  "GOHANMOD-GOHAN.pronounPossessive": "его",
+  "GOHANMOD-GOHAN.pronounSubject": "он",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "Карты Сон Гохана",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "Карты Сон Гохана могут появляться в наградах и магазинах.",
+  "GOHANMOD-GOHAN.aromaPrinciple": "Сон Гохан",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "Я не могу отступить здесь!",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "Я готов!",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "Простите… все…",
+  "GOHANMOD-GOHAN.goldMonologue": "Надеюсь, мы покончим с этим побыстрее."
+}

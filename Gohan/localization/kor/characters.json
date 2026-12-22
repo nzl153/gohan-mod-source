@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "손오반",
+  "GOHANMOD-GOHAN.shortTitle": "오반",
+  "GOHANMOD-GOHAN.titleObject": "손오반",
+  "GOHANMOD-GOHAN.description": "손오공의 아들로, 싸움보다는 학자가 되기를 꿈꿉니다.\n벼랑 끝에 몰리면 잠들어 있던 [gold]잠재력[/gold]이 폭발합니다.",
+  "GOHANMOD-GOHAN.pronounObject": "그를",
+  "GOHANMOD-GOHAN.possessiveAdjective": "그의",
+  "GOHANMOD-GOHAN.pronounPossessive": "그의 것",
+  "GOHANMOD-GOHAN.pronounSubject": "그",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "손오반 카드",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "손오반의 카드가 보상과 상점에 등장합니다.",
+  "GOHANMOD-GOHAN.aromaPrinciple": "손오반",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "여기서 물러설 수는 없어요!",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "준비됐어요!",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "죄송해요…… 여러분……",
+  "GOHANMOD-GOHAN.goldMonologue": "싸움이 빨리 끝났으면 좋겠어요."
+}

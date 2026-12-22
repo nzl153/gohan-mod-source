@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "組み手：考える",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "ピッコロと組み手をしながら動きを研究する。最大HPの15%（{Heal}）を回復し、学識+2。",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "組み手：耐える",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "ピッコロの拳をひたすら受け止める。最大HPの15%（{Heal}）を回復し、鍛錬+2。"
+}

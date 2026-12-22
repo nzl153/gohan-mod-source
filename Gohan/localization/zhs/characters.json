@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "孙悟饭",
+  "GOHANMOD-GOHAN.shortTitle": "悟饭",
+  "GOHANMOD-GOHAN.titleObject": "孙悟饭",
+  "GOHANMOD-GOHAN.description": "孙悟空的儿子，比起战斗更想成为学者。\n被逼入绝境时，沉睡的[gold]潜力[/gold]便会爆发。",
+  "GOHANMOD-GOHAN.pronounObject": "他",
+  "GOHANMOD-GOHAN.possessiveAdjective": "他的",
+  "GOHANMOD-GOHAN.pronounPossessive": "他的",
+  "GOHANMOD-GOHAN.pronounSubject": "他",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "孙悟饭卡牌",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "孙悟饭的卡牌会出现在奖励和商店中。",
+  "GOHANMOD-GOHAN.aromaPrinciple": "孙悟饭",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "我不能在这里退缩！",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "准备好了！",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "对不起……大家……",
+  "GOHANMOD-GOHAN.goldMonologue": "要是能早点结束战斗就好了。"
+}

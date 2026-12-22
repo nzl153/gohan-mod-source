@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "재배맨",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "{encounter}에게 붙잡혀 산산조각이 났다.",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "마인 부우",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "{encounter}에게 흡수되었습니다.",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "셀 맥스",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "{encounter}의 거대한 발에 쓰러졌습니다.",
+  "GOHANMOD-DABURA_ELITE.title": "데브라",
+  "GOHANMOD-DABURA_ELITE.loss": "{encounter}의 침에 맞아 돌이 되었습니다.",
+  "GOHANMOD-CELL_JR_ELITE.title": "셀 주니어",
+  "GOHANMOD-CELL_JR_ELITE.loss": "{encounter}의 협공에 쓰러졌습니다."
+}

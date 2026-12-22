@@ -1,0 +1,28 @@
+<Project Sdk="Godot.NET.Sdk/4.5.1">
+  <PropertyGroup>
+    <Version>4.0.1</Version>
+    <TargetFramework>net9.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <PathMap>$(MSBuildProjectDirectory)=/_</PathMap>
+    <Sts2GameRoot Condition="'$(Sts2GameRoot)' == ''">$(STS2_GAME_DIR)</Sts2GameRoot>
+    <Sts2DataDir Condition="'$(Sts2DataDir)' == ''">$(Sts2GameRoot)/data_sts2_windows_x86_64</Sts2DataDir>
+    <BaseLibDll Condition="'$(BaseLibDll)' == ''">$(Sts2GameRoot)/../../workshop/content/2868840/3737335127/BaseLib/BaseLib.dll</BaseLibDll>
+    <DefineConstants Condition="'$(Sts2Beta)' == 'true'">$(DefineConstants);STS2_BETA;STS2_V113;STS2_V115</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="0Harmony" HintPath="$(Sts2DataDir)/0Harmony.dll" />
+    <Reference Include="BaseLib" HintPath="$(BaseLibDll)" />
+    <Reference Include="GodotSharp" HintPath="$(Sts2DataDir)/GodotSharp.dll" />
+    <Reference Include="sts2" HintPath="$(Sts2DataDir)/sts2.dll" />
+    <PackageReference Include="Alchyr.Sts2.ModAnalyzers" Version="0.1.6" />
+    <AdditionalFiles Include="Gohan/localization/**/*.json" />
+  </ItemGroup>
+
+  <Target Name="CheckGohanReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(Sts2DataDir)/sts2.dll')" Text="Set STS2_GAME_DIR to the game folder or pass -p:Sts2DataDir=... for the directory containing sts2.dll." />
+    <Error Condition="!Exists('$(BaseLibDll)')" Text="Pass -p:BaseLibDll=... with the full path to BaseLib.dll." />
+  </Target>
+</Project>

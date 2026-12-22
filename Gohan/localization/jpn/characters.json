@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "孫悟飯",
+  "GOHANMOD-GOHAN.shortTitle": "悟飯",
+  "GOHANMOD-GOHAN.titleObject": "孫悟飯",
+  "GOHANMOD-GOHAN.description": "孫悟空の息子。戦いよりも学者になることを夢見ている。\n窮地に追い込まれると、眠れる[gold]潜在能力[/gold]が爆発する。",
+  "GOHANMOD-GOHAN.pronounObject": "彼",
+  "GOHANMOD-GOHAN.possessiveAdjective": "彼の",
+  "GOHANMOD-GOHAN.pronounPossessive": "彼のもの",
+  "GOHANMOD-GOHAN.pronounSubject": "彼",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "孫悟飯のカード",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "報酬やショップに孫悟飯のカードが出現する。",
+  "GOHANMOD-GOHAN.aromaPrinciple": "孫悟飯",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "ここで引き下がるわけにはいきません！",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "準備できました！",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "ごめんなさい…… みんな……",
+  "GOHANMOD-GOHAN.goldMonologue": "早く戦いを終わらせられるといいのですが。"
+}

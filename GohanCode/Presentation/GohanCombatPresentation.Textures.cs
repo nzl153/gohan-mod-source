@@ -1,0 +1,129 @@
+﻿using Godot;
+
+namespace GohanMod.GohanCode.Presentation;
+
+// 全局贴图与材质工厂，供角色与弗利萨特效共用。
+// 程序渐变优先使用同步生成的 ImageTexture，避免异步纹理未就绪时采样退化。
+public static partial class GohanCombatPresentation
+{
+    // 横向圆柱贴图以高度方向承载明暗，便于 X/Y 分别控制长度和粗细。
+    private static ImageTexture CreateCylinderTextureH(
+        int thicknessPixels,
+        Color edge,
+        Color body,
+        Color highlight,
+        float highlightAt)
+    {
+        const int width = 4;
+        var img = Image.CreateEmpty(width, thicknessPixels, false, Image.Format.Rgba8);
+        for (int y = 0; y < thicknessPixels; y++)
+        {
+            float t = thicknessPixels <= 1 ? 0.5f : y / (float)(thicknessPixels - 1);
+            float rim = Mathf.Pow(Math.Abs(t - 0.5f) * 2f, 1.5f);
+            Color c = body.Lerp(edge, rim);
+            float spec = Mathf.Exp(-Mathf.Pow((t - highlightAt) / 0.13f, 2f));
+            c = c.Lerp(highlight, spec * 0.85f);
+            for (int x = 0; x < width; x++)
+            {
+                img.SetPixel(x, y, c);
+            }
+        }
+
+        return ImageTexture.CreateFromImage(img);
+    }
+
+    internal static CanvasItemMaterial CreateAdditiveMaterial()
+    {
+        return new CanvasItemMaterial { BlendMode = CanvasItemMaterial.BlendModeEnum.Add };
+    }
+
+    private static Sprite2D CreateRadialGlowSprite(float innerAlpha, float outerAlpha)
+    {
+        var gradientTex = new GradientTexture2D
+        {
+            Width = 128,
+            Height = 128,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(0.5f, 0f),
+        };
+        var grad = new Gradient();
+        grad.SetColor(0, new Color(0.75f, 0.98f, 1f, innerAlpha));
+        grad.SetColor(1, new Color(0.2f, 0.5f, 1f, outerAlpha));
+        gradientTex.Gradient = grad;
+        return new Sprite2D
+        {
+            Texture = gradientTex,
+            Centered = true,
+            Material = CreateAdditiveMaterial(),
+        };
+    }
+
+    private static Sprite2D CreateWhiteGlow(float outerAlpha) => new()
+    {
+        Texture = CreateWhiteGlowTexture(outerAlpha),
+        Centered = true,
+        Material = CreateAdditiveMaterial(),
+    };
+
+    internal static GradientTexture2D CreateWhiteGlowTexture(float outerAlpha)
+    {
+        var gradientTex = new GradientTexture2D
+        {
+            Width = 128,
+            Height = 128,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(0.5f, 0f),
+        };
+        var grad = new Gradient();
+        grad.SetColor(0, new Color(1f, 1f, 0.96f, 1f));
+        grad.SetColor(1, new Color(1f, 0.95f, 0.7f, outerAlpha));
+        gradientTex.Gradient = grad;
+        return gradientTex;
+    }
+
+    private static GradientTexture2D CreateStreakTexture()
+    {
+        var tex = new GradientTexture2D
+        {
+            Width = 128,
+            Height = 12,
+            Fill = GradientTexture2D.FillEnum.Linear,
+            FillFrom = new Vector2(0f, 0.5f),
+            FillTo = new Vector2(1f, 0.5f),
+        };
+        var g = new Gradient();
+        g.SetColor(0, new Color(1f, 1f, 1f, 0f));
+        g.SetColor(1, new Color(1f, 1f, 1f, 0f));
+        g.AddPoint(0.5f, new Color(1f, 1f, 1f, 0.95f));
+        tex.Gradient = g;
+        return tex;
+    }
+
+    private static Sprite2D CreateRingSprite(Color ringColor)
+    {
+        var tex = new GradientTexture2D
+        {
+            Width = 128,
+            Height = 128,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(0.5f, 0f),
+        };
+        var transparent = new Color(ringColor.R, ringColor.G, ringColor.B, 0f);
+        var g = new Gradient();
+        g.SetColor(0, transparent);
+        g.SetColor(1, transparent);
+        g.AddPoint(0.74f, transparent);
+        g.AddPoint(0.9f, ringColor);
+        tex.Gradient = g;
+
+        return new Sprite2D
+        {
+            Texture = tex,
+            Centered = true,
+            Material = CreateAdditiveMaterial(),
+        };
+    }
+}

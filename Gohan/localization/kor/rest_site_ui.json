@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "대련: 머리 쓰기",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "피콜로와 대련하며 움직임을 연구합니다. 최대 체력의 15%({Heal})를 회복하고 학식 +2.",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "대련: 버티기",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "피콜로의 주먹을 끝까지 받아냅니다. 최대 체력의 15%({Heal})를 회복하고 단련 +2."
+}

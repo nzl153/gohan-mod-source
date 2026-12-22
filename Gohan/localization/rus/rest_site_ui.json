@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "Спарринг: думать",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "Спарринг с Пикколо — изучать его приёмы. Восстановить 15% макс. ОЗ ({Heal} ОЗ) и получить +2 Знаний.",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "Спарринг: терпеть",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "Спарринг с Пикколо — принимать каждый удар. Восстановить 15% макс. ОЗ ({Heal} ОЗ) и получить +2 Тренировки."
+}

@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "Saibamen",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "You were caught by the {encounter} and blown sky-high.",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "Majin Buu",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "You were absorbed by {encounter}.",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "Cell Max",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "You fell beneath {encounter}'s enormous foot.",
+  "GOHANMOD-DABURA_ELITE.title": "Dabura",
+  "GOHANMOD-DABURA_ELITE.loss": "You were turned to stone by {encounter}.",
+  "GOHANMOD-CELL_JR_ELITE.title": "Cell Jrs.",
+  "GOHANMOD-CELL_JR_ELITE.loss": "You fell to the {encounter}."
+}

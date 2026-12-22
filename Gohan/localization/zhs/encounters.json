@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "栽培人",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "你被{encounter}缠住，炸得粉身碎骨。",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "布欧",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "你被{encounter}吸收了。",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "沙鲁 Max",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "你倒在了{encounter}的巨足下。",
+  "GOHANMOD-DABURA_ELITE.title": "达普拉",
+  "GOHANMOD-DABURA_ELITE.loss": "你被{encounter}变成了石像。",
+  "GOHANMOD-CELL_JR_ELITE.title": "小沙鲁",
+  "GOHANMOD-CELL_JR_ELITE.loss": "你倒在了{encounter}的围攻下。"
+}

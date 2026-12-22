@@ -1,0 +1,24 @@
+# Keep the source distribution separate from game resources and local exports.
+/*
+!/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/README.md
+!/README.en.md
+!/NOTICE.md
+!/LICENSE
+!/CONTRIBUTING.md
+!/Gohan.json
+!/GohanMod.sln
+!/GohanMod.csproj
+!/global.json
+!/packages.lock.json
+!/GohanCode/
+!/Gohan/
+/GohanCode/**
+!/GohanCode/**/
+!/GohanCode/**/*.cs
+/Gohan/**
+!/Gohan/localization/
+!/Gohan/localization/*/
+!/Gohan/localization/*/*.json

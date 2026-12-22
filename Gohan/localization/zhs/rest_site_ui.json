@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "对练：动脑",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "和比克对练，边打边琢磨。回复最大生命的15%（{Heal}点生命），学识+2。",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "对练：硬扛",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "和比克对练，一拳一拳硬接。回复最大生命的15%（{Heal}点生命），锻炼+2。"
+}

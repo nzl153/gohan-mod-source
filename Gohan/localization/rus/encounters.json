@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "Сайбамены",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "Вас схватили {encounter} и разнесли в клочья.",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "Маджин Буу",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "Вас поглотил {encounter}.",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "Селл Макс",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "Вы пали под гигантской ногой противника — {encounter}.",
+  "GOHANMOD-DABURA_ELITE.title": "Дабура",
+  "GOHANMOD-DABURA_ELITE.loss": "{encounter} превратил вас в камень.",
+  "GOHANMOD-CELL_JR_ELITE.title": "Селлы Младшие",
+  "GOHANMOD-CELL_JR_ELITE.loss": "{encounter} одолели вас."
+}
