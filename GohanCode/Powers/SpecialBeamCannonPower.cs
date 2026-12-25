@@ -5,6 +5,7 @@ using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Powers;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Localization.DynamicVars;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Powers;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -25,6 +26,15 @@ public sealed class SpecialBeamCannonPower : CustomPowerModel
 
     public override string CustomPackedIconPath => GohanAssets.PowerIcon("special_beam_cannon");
     public override string CustomBigIconPath => GohanAssets.PowerBigIcon("special_beam_cannon");
+
+    protected override IEnumerable<DynamicVar> CanonicalVars =>
+    [
+        new DynamicVar("PerHit", GohanBalance.SpecialBeamCannonDamagePerHit),
+        new DynamicVar("StrengthMultiplier", GohanBalance.SpecialBeamCannonStrengthMultiplier),
+    ];
+
+    internal int DamageBeforeVulnerable => Math.Max(0,
+        Amount + Owner.GetPowerAmount<StrengthPower>() * GohanBalance.SpecialBeamCannonStrengthMultiplier);
 
     // 蓄力期间每挨 1 次打（掉血），这一炮 +5。
     public override async Task AfterDamageReceived(
@@ -53,8 +63,7 @@ public sealed class SpecialBeamCannonPower : CustomPowerModel
 
         Flash();
         GohanCombatPresentation.OnBeamCannonFired(Owner);
-        var strength = Owner.GetPower<StrengthPower>()?.Amount ?? 0;
-        var damage = System.Math.Max(0, Amount + strength * GohanBalance.SpecialBeamCannonStrengthMultiplier);
+        var damage = DamageBeforeVulnerable;
         var targets = CombatState?.HittableEnemies.Where(static e => e.IsAlive).ToList();
         if (targets is { Count: > 0 } && damage > 0)
         {

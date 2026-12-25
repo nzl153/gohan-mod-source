@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using Godot;
 using GohanMod.GohanCode.Future;
+using GohanMod.GohanCode.Growth;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -22,6 +23,7 @@ public sealed class PotentialPower : CustomPowerModel
     private const string BurstThresholdKey = "BurstThreshold";
     private const string IsAwakenedKey = "IsAwakened";
     private const string RouteKey = "Route";
+    private const string AgeKey = "Age";
 
     private static readonly string PackedFallback =
         ImageHelper.GetImagePath("atlases/power_atlas.sprites/strength_power.tres");
@@ -57,6 +59,9 @@ public sealed class PotentialPower : CustomPowerModel
         new DynamicVar(BurstThresholdKey, GohanBalance.BurstThreshold),
         new DynamicVar(IsAwakenedKey, 0m),
         new DynamicVar(RouteKey, 0m),
+        new DynamicVar(AgeKey, 0m),
+        new DynamicVar("BurstStrength", GohanBalance.NamekBurstStrength),
+        new DynamicVar("BurstDexterity", GohanBalance.NamekBurstDexterity),
     ];
 
     public static int Get(Creature creature) => creature?.GetPowerAmount<PotentialPower>() ?? 0;
@@ -151,6 +156,7 @@ public sealed class PotentialPower : CustomPowerModel
     {
         DynamicVars[IsAwakenedKey].BaseValue = Amount >= GohanBalance.AwakenThreshold ? 1m : 0m;
         DynamicVars[BurstThresholdKey].BaseValue = PotentialTrackerPower.BurstThresholdFor(Owner);
-        DynamicVars[RouteKey].BaseValue = (int)GohanMod.GohanCode.Growth.GohanGrowth.GetRoute(Owner.Player);
+        DynamicVars[RouteKey].BaseValue = (int)GohanGrowth.GetRoute(Owner.Player);
+        DynamicVars[AgeKey].BaseValue = (int)GohanGrowth.GetAge(Owner.Player);
     }
 }

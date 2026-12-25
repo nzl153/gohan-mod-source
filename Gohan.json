@@ -3,7 +3,7 @@
   "name": "Gohan",
   "author": "nzl",
   "description": "Playable Son Gohan character featuring Potential, dual-state cards, and the Four-Star Hat.",
-  "version": "4.0.1",
+  "version": "4.1.0",
   "has_pck": true,
   "has_dll": true,
   "min_game_version": "v0.111.1",

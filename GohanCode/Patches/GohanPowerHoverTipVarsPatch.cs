@@ -1,3 +1,4 @@
+using GohanMod.GohanCode.Powers;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -17,6 +18,10 @@ public static class GohanPowerHoverTipVarsPatch
         if (__instance.GetType().Namespace?.StartsWith("GohanMod") == true)
         {
             __instance.DynamicVars.AddTo(description);
+            if (__instance is SpecialBeamCannonPower { IsMutable: true, Owner: not null } beam)
+            {
+                description.Add("DamageNow", beam.DamageBeforeVulnerable);
+            }
         }
     }
 }

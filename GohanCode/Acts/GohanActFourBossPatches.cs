@@ -59,11 +59,12 @@ internal static class GohanActFourEncounterPatch
 #endif
 internal static class GohanActFourFinalBossProceedPatch
 {
-    // 卡卡罗特的弗利萨不给奖励，原版没奖励时只开地图，终点格后面没路会卡住
+    // 只有地图终点的弗利萨需要换幕。事件内的无奖励 Boss（如贝吉塔的沙鲁）要让原版恢复父事件。
     private static bool Prefix(RunManager __instance, ref System.Threading.Tasks.Task __result)
     {
-        if (__instance.DebugOnlyGetState() is not { Act: GohanActFour } state
-            || state.CurrentRoom is not CombatRoom { RoomType: RoomType.Boss, Encounter.ShouldGiveRewards: false })
+        if (__instance.DebugOnlyGetState() is not { Act: GohanActFour, CurrentRoomCount: 1 } state
+            || state.CurrentRoom is not CombatRoom { Encounter.ShouldGiveRewards: false } room
+            || room.ModelId != state.Act.BossEncounter.Id)
         {
             return true;
         }
