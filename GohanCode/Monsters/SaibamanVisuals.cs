@@ -6,6 +6,8 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Nodes.Rooms;
 using MegaCrit.Sts2.Core.Nodes.Vfx.Utilities;
+using MegaCrit.Sts2.Core.Saves;
+using MegaCrit.Sts2.Core.Settings;
 
 namespace GohanMod.GohanCode.Monsters;
 
@@ -58,29 +60,29 @@ public static class SaibamanVisuals
 
     public static void Emerge(Creature creature)
     {
-        if (Sprite(creature) is not { } sprite || Layer() is not { } layer)
+        if (Layer() is not { } layer)
         {
             return;
         }
 
-        var rest = sprite.Position;
-        var delay = Stagger(creature);
-        sprite.Position = rest + new Vector2(0f, 160f);
-        sprite.Modulate = sprite.Modulate with { A = 0f };
-        var tw = sprite.CreateTween();
-        tw.TweenInterval(delay);
-        tw.TweenCallback(Callable.From(() =>
+        if (Sprite(creature) is not { } sprite)
         {
-            if (GodotObject.IsInstanceValid(sprite))
-            {
-                GohanStoryFx.DirtBurst(layer, Foot(sprite) + new Vector2(0f, -160f * sprite.GlobalScale.Y / Mathf.Max(sprite.Scale.Y, 0.01f)), Width(sprite) * 0.8f, sprite.ZIndex);
-                GohanSfx.Play(sprite, "fear_break", -10f);
-            }
-        }));
-        tw.TweenProperty(sprite, "modulate:a", 1f, 0.12f);
-        tw.Parallel().TweenProperty(sprite, "position", rest + new Vector2(0f, -30f), 0.28f).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-        tw.TweenProperty(sprite, "position", rest, 0.18f).SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
-        tw.TweenCallback(Callable.From(() => Breathe(sprite, rest)));
+            GD.PushWarning($"[Gohan] Saibaman {creature.SlotName}: missing Visuals/StaticModel at combat start.");
+            return;
+        }
+
+        // 瞬时模式会跳过开战等待，第一张牌可能在破土动画结束前打出。
+        sprite.SetMeta("rest", sprite.Position);
+        var instant = SaveManager.Instance.PrefsSave.FastMode == FastModeType.Instant;
+        var delay = instant ? 0f : Stagger(creature);
+        if (instant)
+        {
+            Breathe(sprite);
+        }
+        else
+        {
+            BurstFromGround(sprite, layer, delay);
+        }
 
         // 三只钻完，最后一只怪叫一声，克林接一句。
         if (creature.SlotName == "third")
@@ -94,6 +96,26 @@ public static class SaibamanVisuals
             GohanSfx.Play(layer, "krillin_saiba", -2f, delay + 1.2f);
             layer.GetTree().CreateTimer(delay + 1.2f).Timeout += () => GohanLineCaption.Show(Loc("GOHANMOD-SAIBAMAN_KRILLIN_NAME"), Loc("GOHANMOD-SAIBAMAN_KRILLIN_LINE"), new Color(1f, 0.74f, 0.32f), 2.6f, LocManager.Instance?.Language ?? "eng");
         }
+    }
+
+    private static void BurstFromGround(Sprite2D sprite, Node2D layer, float delay)
+    {
+        // 保持脚底贴地，用下蹲蓄力代替全透明等待，动画中断也能看见目标。
+        var rest = sprite.Position;
+        var scale = sprite.Scale;
+        sprite.Scale = scale * new Vector2(1.06f, 0.76f);
+        sprite.Position += Vector2.Down * sprite.GetRect().End.Y * (scale.Y - sprite.Scale.Y);
+
+        var tw = sprite.CreateTween();
+        tw.TweenCallback(Callable.From(() =>
+        {
+            GohanStoryFx.DirtBurst(layer, Foot(sprite), Width(sprite) * 0.8f, sprite.ZIndex);
+            GohanSfx.Play(sprite, "fear_break", -10f);
+        })).SetDelay(delay);
+        tw.TweenProperty(sprite, "scale", scale, 0.12f);
+        tw.Parallel().TweenProperty(sprite, "position", rest + Vector2.Up * 30f, 0.28f).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
+        tw.TweenProperty(sprite, "position", rest, 0.18f).SetTrans(Tween.TransitionType.Bounce).SetEase(Tween.EaseType.Out);
+        tw.TweenCallback(Callable.From(() => Breathe(sprite)));
     }
 
     private static string Loc(string key) => new LocString("gameplay_ui", key).GetRawText();
@@ -111,7 +133,7 @@ public static class SaibamanVisuals
         return null;
     }
 
-    private static void Breathe(Sprite2D sprite, Vector2 rest)
+    private static void Breathe(Sprite2D sprite)
     {
         if (!GodotObject.IsInstanceValid(sprite))
         {
@@ -122,7 +144,6 @@ public static class SaibamanVisuals
         var tw = sprite.CreateTween().SetLoops();
         tw.TweenProperty(sprite, "scale", new Vector2(scale.X * 1.015f, scale.Y * 0.975f), 0.55f).SetTrans(Tween.TransitionType.Sine);
         tw.TweenProperty(sprite, "scale", scale, 0.55f).SetTrans(Tween.TransitionType.Sine);
-        sprite.SetMeta("rest", rest);
     }
 
     private static Vector2 Rest(Sprite2D sprite) => sprite.HasMeta("rest") ? sprite.GetMeta("rest").AsVector2() : sprite.Position;

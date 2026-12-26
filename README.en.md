@@ -35,7 +35,7 @@ For a small experiment, increase `MasenkoCellVulnerable`. Check the text and the
 
 ## Build locally
 
-Gohan v4.1.0 uses the .NET 9 SDK and Godot.NET.Sdk 4.5.1. You need the game assemblies and BaseLib to compile. Running the mod also requires Gohan's PCK and Kakarot.
+Gohan v4.1.1 uses the .NET 9 SDK and Godot.NET.Sdk 4.5.1. You need the game assemblies and BaseLib to compile. Running the mod also requires Gohan's PCK and Kakarot.
 
 | Branch | Game assemblies used for this build | Runtime dependencies |
 | --- | --- | --- |
