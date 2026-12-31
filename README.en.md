@@ -4,7 +4,9 @@
 
 I wanted Gohan to grow up during a run. When he's young, taking a hit can wake up his Potential and change the cards he's already holding. Between fights, the time he spends studying or training shapes the hand he starts with as an adult.
 
-This repository contains the C# code and the text for all five languages. To play, install Gohan, [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) and [Kakarot](https://steamcommunity.com/sharedfiles/filedetails/?id=3749037087) from the Workshop. Kakarot provides the Frieza encounter at the end of Act 4.
+This repository contains the C# code and text for all six languages. Thanks to Pegote [ESP] for the [Spanish (Spain) translation](https://github.com/nzl153/gohan-mod-source/pull/1)!
+
+To play, install Gohan, [BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) and [Kakarot](https://steamcommunity.com/sharedfiles/filedetails/?id=3749037087) from the Workshop. Kakarot provides the Frieza encounter at the end of Act 4.
 
 ## Start with Strike
 
@@ -35,7 +37,7 @@ For a small experiment, increase `MasenkoCellVulnerable`. Check the text and the
 
 ## Build locally
 
-Gohan v4.1.1 uses the .NET 9 SDK and Godot.NET.Sdk 4.5.1. You need the game assemblies and BaseLib to compile. Running the mod also requires Gohan's PCK and Kakarot.
+Gohan v4.1.2 uses the .NET 9 SDK and Godot.NET.Sdk 4.5.1. You need the game assemblies and BaseLib to compile. Running the mod also requires Gohan's PCK and Kakarot.
 
 | Branch | Game assemblies used for this build | Runtime dependencies |
 | --- | --- | --- |

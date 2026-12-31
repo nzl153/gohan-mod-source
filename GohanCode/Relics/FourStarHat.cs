@@ -11,7 +11,7 @@ using MegaCrit.Sts2.Core.Models;
 namespace GohanMod.GohanCode.Relics;
 
 /// <summary>
-/// 四星球帽子的悬浮框展示年龄段、学识、锻炼与成年路线。
+/// 四星球帽子和 Z 剑展示年龄、成长进度、学识、锻炼与成年路线。
 /// 潜力追踪器与成长数据均独立挂在悟饭本人，帽子被事件换走时不会失效。
 /// </summary>
 public class FourStarHat : GohanRelic
@@ -53,6 +53,7 @@ public class FourStarHat : GohanRelic
         {
             description.Add("InRun", 0);
             description.Add("Age", 0);
+            description.Add("Growth", "");
             description.Add("Study", 0);
             description.Add("Train", 0);
             description.Add("Route", 0);
@@ -61,14 +62,38 @@ public class FourStarHat : GohanRelic
             return;
         }
 
+        var age = GohanGrowth.GetAge(Owner);
         description.Add("InRun", 1);
-        description.Add("Age", (int)GohanGrowth.GetAge(Owner));
+        description.Add("Age", (int)age);
+        description.Add("Growth", GrowthText(age));
         description.Add("Study", GohanGrowth.GetBaseStudy(Owner));
         description.Add("Train", GohanGrowth.GetTrain(Owner));
         description.Add("Route", (int)GohanGrowth.GetRoute(Owner));
         var pending = GohanGrowth.GetPendingBonus(Owner);
         description.Add("Pending", (int)pending);
         description.Add("PendingName", pending == GohanGrowthBonus.None ? "" : new LocString("gameplay_ui", pending.LocKey() + "_TITLE").GetRawText());
+    }
+
+    private string GrowthText(GohanAge age)
+    {
+        if (age == GohanAge.Adult || Owner.RunState == null)
+        {
+            return "";
+        }
+
+        // 胜利时进度已清零，战后选择结算前仍显示满格。
+        var pending = GohanGrowth.GetPendingGrowthChecks(Owner) > 0;
+        if (!pending && GohanGrowth.HasReachedGrowthLimit(Owner, Owner.RunState.CurrentActIndex))
+        {
+            return new LocString("relics", "GOHANMOD-FOUR_STAR_HAT.grown").GetRawText();
+        }
+
+        var text = new LocString("relics", "GOHANMOD-FOUR_STAR_HAT.growth");
+        text.Add("Progress", pending ? GohanBalance.GrowthProgressPerStage : GohanGrowth.GetGrowthProgress(Owner));
+        text.Add("Goal", GohanBalance.GrowthProgressPerStage);
+        text.Add("Elite", GohanBalance.EliteGrowthProgress);
+        text.Add("Boss", GohanBalance.BossGrowthProgress);
+        return text.GetFormattedText();
     }
 }
 

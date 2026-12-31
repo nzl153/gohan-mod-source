@@ -4,7 +4,9 @@
 
 我想让悟饭在爬塔的过程中长大。小时候，挨了一拳可能让他觉醒，连手里的牌都会变。战后选学习还是锻炼，又会影响他长大后拿到的牌。
 
-这里有悟饭的 C# 源码和五种语言的文本。想玩的话，请从工坊安装悟饭、[BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 和[卡卡罗特](https://steamcommunity.com/sharedfiles/filedetails/?id=3749037087)。第四幕最后一战的弗利萨来自卡卡罗特。
+这里有悟饭的 C# 源码和六种语言的文本。感谢 Pegote [ESP] 提供[西班牙语（西班牙）翻译](https://github.com/nzl153/gohan-mod-source/pull/1)！
+
+想玩的话，请从工坊安装悟饭、[BaseLib](https://steamcommunity.com/sharedfiles/filedetails/?id=3737335127) 和[卡卡罗特](https://steamcommunity.com/sharedfiles/filedetails/?id=3749037087)。第四幕最后一战的弗利萨来自卡卡罗特。
 
 ## 第一次看角色 Mod，从「打击」开始
 
@@ -35,7 +37,7 @@
 
 ## 本地构建
 
-v4.1.1 使用 .NET 9 SDK 和 Godot.NET.Sdk 4.5.1。编译需要本机的游戏程序集和 BaseLib。运行还需要悟饭的 PCK 和卡卡罗特。
+v4.1.2 使用 .NET 9 SDK 和 Godot.NET.Sdk 4.5.1。编译需要本机的游戏程序集和 BaseLib。运行还需要悟饭的 PCK 和卡卡罗特。
 
 | 游戏分支 | 编译时使用的游戏版本 | 运行依赖 |
 | --- | --- | --- |

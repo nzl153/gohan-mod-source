@@ -97,10 +97,13 @@ public static class GohanGrowth
         return GohanRoute.Balanced;
     }
 
-    /// <summary>每幕最多长大一次：本幕已触发过长大，后面的精英 / Boss 不再累计进度。</summary>
+    internal static bool HasReachedGrowthLimit(Player player, int actIndex) =>
+        LastGrowthActField.Get(player) == actIndex;
+
+    /// <summary>每幕最多长大一次，本幕已触发过长大，后面的精英 / Boss 不再累计进度。</summary>
     public static void RecordCombatVictoryProgress(Player player, RoomType roomType, int actIndex)
     {
-        if (LastGrowthActField.Get(player) == actIndex)
+        if (HasReachedGrowthLimit(player, actIndex))
         {
             return;
         }
