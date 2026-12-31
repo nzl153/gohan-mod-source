@@ -1,0 +1,6 @@
+{
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.name": "Estudiar a Piccolo",
+  "OPTION_GOHANMOD_TRIAL_SPAR_STUDY.description": "Entrenas con Piccolo y estudias sus movimientos. Recuperas el 15 % de tus PV máx. ({Heal} PV) y obtienes +2 de Conocimiento.",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.name": "Resistir a Piccolo",
+  "OPTION_GOHANMOD_TRIAL_SPAR_TRAIN.description": "Entrenas con Piccolo y aguantas todos sus golpes. Recuperas el 15 % de tus PV máx. ({Heal} PV) y obtienes +2 de Entrenamiento."
+}

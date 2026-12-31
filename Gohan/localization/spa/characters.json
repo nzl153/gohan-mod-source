@@ -1,0 +1,17 @@
+{
+  "GOHANMOD-GOHAN.title": "Son Gohan",
+  "GOHANMOD-GOHAN.shortTitle": "Gohan",
+  "GOHANMOD-GOHAN.titleObject": "Son Gohan",
+  "GOHANMOD-GOHAN.description": "El hijo de Goku sueña con ser un gran erudito y prefiere los libros a los combates.\nCuando lo acorralan, se desata todo su [gold]Potencial[/gold] oculto.",
+  "GOHANMOD-GOHAN.pronounObject": "lo",
+  "GOHANMOD-GOHAN.possessiveAdjective": "su",
+  "GOHANMOD-GOHAN.pronounPossessive": "suyo",
+  "GOHANMOD-GOHAN.pronounSubject": "él",
+  "GOHANMOD-GOHAN.cardsModifierTitle": "Cartas de Son Gohan",
+  "GOHANMOD-GOHAN.cardsModifierDescription": "Las cartas de Son Gohan pueden aparecer en las recompensas y las tiendas.",
+  "GOHANMOD-GOHAN.aromaPrinciple": "Son Gohan",
+  "GOHANMOD-GOHAN.eventDeathPrevention": "¡No pienso rendirme ahora!",
+  "GOHANMOD-GOHAN.banter.alive.endTurnPing": "¡Estoy listo!",
+  "GOHANMOD-GOHAN.banter.dead.endTurnPing": "Lo siento… Perdonadme…",
+  "GOHANMOD-GOHAN.goldMonologue": "Ojalá acabemos pronto."
+}

@@ -1,0 +1,12 @@
+{
+  "GOHANMOD-SAIBAMEN_ELITE.title": "Saibamen",
+  "GOHANMOD-SAIBAMEN_ELITE.loss": "Los {encounter} te atraparon y te hicieron saltar por los aires.",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.title": "Monstruo Bu",
+  "GOHANMOD-BUU_BOSS_ENCOUNTER.loss": "El {encounter} te absorbió.",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.title": "Célula Max",
+  "GOHANMOD-CELL_MAX_BOSS_ENCOUNTER.loss": "{encounter} te aplastó con su enorme pie.",
+  "GOHANMOD-DABURA_ELITE.title": "Dabura",
+  "GOHANMOD-DABURA_ELITE.loss": "{encounter} te convirtió en piedra.",
+  "GOHANMOD-CELL_JR_ELITE.title": "Célula Jr.",
+  "GOHANMOD-CELL_JR_ELITE.loss": "Caíste ante los {encounter}"
+}
